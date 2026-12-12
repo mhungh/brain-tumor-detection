@@ -8,3 +8,7 @@ pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytor
 
 # Cài các thư viện còn lại từ requirements.txt
 pip install -r requirements.txt
+
+
+# Tải dataset
+Lưu vào thư mục tumor_dataset gồm 2 thư mục con test và train
