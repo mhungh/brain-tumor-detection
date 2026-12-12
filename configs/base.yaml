@@ -1,0 +1,16 @@
+dataset_root: "tumor_dataset"
+artifacts_dir: "artifacts"
+preprocessed_dir: "data_processed"
+manifest_path: "artifacts/clean_manifest.csv"
+dedup_report_path: "artifacts/dedup_report.json"
+seed: 42
+image_size: 224
+num_workers: 2
+split_ratios:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+deduplication:
+  dhash_size: 8
+  max_hamming_distance: 5
+  min_ssim_confirm: 0.90

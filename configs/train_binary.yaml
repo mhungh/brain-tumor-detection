@@ -1,0 +1,76 @@
+# ===== Stage 4 — Binary Detection & Imbalance Handling (Bước 6) =====
+# Lưu ý: số mũ viết dạng 1.0e-3 (PyYAML đọc "1e-3" thành chuỗi).
+paths:
+  manifest: artifacts/clean_manifest.csv
+  cache_root: data_processed               # chứa adaptive_rician/ gaussian/ raw/
+  simclr_checkpoint: artifacts/checkpoints/simclr_resnet50_best.pt
+  output_dir: artifacts/step6
+
+# null = tự dò tên cột trong clean_manifest.csv
+manifest_columns:
+  path: null      # vd: filepath / path / image_path
+  label: null     # vd: binary_label / label (tumor|notumor hoặc 4 lớp gốc)
+  split: null     # train / val / test
+  id: null        # tùy chọn: cột id dùng làm tên file cache
+
+# Mẫu đường dẫn file cache (tương đối với cache_root). null = tự dò theo tên file.
+# Biến có sẵn: {mode} {split} {label_name} {stem} {id}
+cache_path_template: null
+
+seed: 42
+
+data:
+  mode: adaptive_rician          # adaptive_rician | gaussian | raw
+  image_size: 224
+  normalize:                     # PHẢI khớp với chuẩn hóa đã dùng ở Bước 5 (SimCLR)
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  preload: true                  # nạp toàn bộ ảnh uint8 vào RAM (~0.4 GB) — nhanh trên Windows
+  num_workers: 4
+  batch_size: 32
+  augment:                       # Medical-safe geometric aug
+    hflip: 0.5
+    rotation_deg: 15
+    crop_scale: [0.85, 1.0]
+
+loss:
+  type: weighted_bce             # weighted_bce | focal
+  pos_weight: auto               # auto = n_notumor / n_tumor (lớp dương = tumor)
+  focal_gamma: 2.0
+  focal_alpha: auto              # auto = n_notumor / N
+
+threshold:
+  min_sensitivity: 0.95          # ràng buộc Sensitivity(tumor) >= 0.95 trên Val
+  objective: specificity         # specificity | f2 — chỉ tiêu tối đa hóa trong vùng thỏa ràng buộc
+
+training:
+  amp: true
+  monitor: val_roc_auc           # val_roc_auc | val_pr_auc_notumor | val_loss
+  patience: 5
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+
+models:
+  majority: {enabled: true}
+  custom_cnn:
+    enabled: true
+    epochs: 30
+    lr: 1.0e-3
+  supervised_resnet50:           # ImageNet init, cùng giao thức 2 pha với SimCLR để so sánh công bằng
+    enabled: true
+    init: imagenet
+  simclr:                        # sinh ra 2 kết quả: simclr_linear_probe (4A) & simclr_partial_ft (4B)
+    enabled: true
+    init: simclr
+
+phases:
+  linear_probe:                  # Pha 4A: đóng băng encoder, chỉ train head
+    epochs: 10
+    lr: {head: 1.0e-3}
+  partial_finetune:              # Pha 4B: mở layer3 + layer4, Discriminative LR
+    epochs: 15
+    trainable: [layer3, layer4]
+    lr: {layer3: 1.0e-5, layer4: 3.0e-5, head: 1.0e-4}
+
+evaluation:
+  bootstrap: 1000                # số lần bootstrap cho 95% CI trên tập test

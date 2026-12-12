@@ -1,0 +1,42 @@
+# ===== Stage 5 — Explainability, Stress-Test & Benchmarks (Bước 7) =====
+base_config: configs/train_binary.yaml
+output_dir: artifacts/step7
+step6_dir: artifacts/step6
+
+# Hàm tiền xử lý Stage 2 dùng cho Stress-Test & Demo, dạng "module:function".
+# Chữ ký yêu cầu: fn(img_float01: np.ndarray[H,W], mode: str) -> dict có khóa "I5" (uint8 HxW 224x224)
+# null = dùng bản tham chiếu src/preprocessing/stage2_reference.py:run_stage2
+preprocess_fn: null
+
+ablation:
+  enabled: true
+  # A/B huấn luyện mới; C/D tái sử dụng checkpoint Bước 6 nếu đã có
+  configs:
+    - {name: A_raw_supervised,        mode: raw,             init: imagenet}
+    - {name: B_gaussian_supervised,   mode: gaussian,        init: imagenet}
+    - {name: C_adaptive_supervised,   mode: adaptive_rician, init: imagenet, reuse: supervised_resnet50}
+    - {name: D_adaptive_simclr,       mode: adaptive_rician, init: simclr,   reuse: simclr_partial_ft}
+
+stress_test:
+  enabled: true
+  source_mode: raw               # tiêm nhiễu lên ảnh raw rồi chạy lại toàn bộ Stage 2
+  models: [A_raw_supervised, B_gaussian_supervised, C_adaptive_supervised, D_adaptive_simclr]
+  conditions:
+    - {type: clean,        levels: [0]}
+    - {type: rician,       levels: [0.05, 0.10, 0.15, 0.20]}
+    - {type: gaussian,     levels: [0.05, 0.10, 0.15, 0.20]}
+    - {type: salt_pepper,  levels: [0.01, 0.03, 0.05]}
+    - {type: motion_blur,  levels: [5, 9, 15]}
+  max_images: null               # null = toàn bộ tập test
+
+label_efficiency:
+  enabled: true
+  fractions: [0.10, 0.25, 0.50, 1.00]
+  methods: [supervised_resnet50, simclr_partial_ft]
+  seeds: [42]                    # khuyến nghị [42, 43, 44] nếu đủ thời gian
+  mode: adaptive_rician
+
+gradcam:
+  enabled: true
+  model: D_adaptive_simclr
+  per_group: 4                   # số ảnh mỗi nhóm TP / TN / FP / FN

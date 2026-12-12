@@ -1,0 +1,48 @@
+{
+  "total_images": 12064,
+  "md5_unique_images": 10892,
+  "md5_dup_groups": 1026,
+  "dhash_unique_hashes": 8233,
+  "hamming_candidate_pairs": 94068,
+  "ssim_confirmed_pairs": 472,
+  "total_clusters": 7761,
+  "dropped_binary_conflict_images": 39,
+  "dropped_duplicate_images": 4271,
+  "resolved_4cls_conflict_clusters": 14,
+  "clean_unique_images": 7754,
+  "binary_split_counts": {
+    "test": {
+      "0": 148,
+      "1": 1016
+    },
+    "train": {
+      "0": 691,
+      "1": 4736
+    },
+    "val": {
+      "0": 148,
+      "1": 1015
+    }
+  },
+  "four_class_split_counts": {
+    "test": {
+      "glioma": 427,
+      "meningioma": 275,
+      "notumor": 148,
+      "pituitary": 314
+    },
+    "train": {
+      "glioma": 1989,
+      "meningioma": 1281,
+      "notumor": 691,
+      "pituitary": 1466
+    },
+    "val": {
+      "glioma": 426,
+      "meningioma": 275,
+      "notumor": 148,
+      "pituitary": 314
+    }
+  },
+  "leakage_checks_passed": true
+}

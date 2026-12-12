@@ -1,0 +1,21 @@
+backbone: "resnet50"
+imagenet_init: true          # Domain-adaptive SSL from ImageNet weights for fast & strong convergence
+projection_dim: 128
+hidden_dim: 512
+temperature: 0.2
+batch_size: 48
+epochs: 20
+lr: 3.0e-4
+weight_decay: 1.0e-4
+amp: true
+noise_augmentation:
+  enabled: true
+  apply_prob: 0.85
+  rician_sigma_range: [0.02, 0.15]
+  blur_prob: 0.35
+  jpeg_prob: 0.30
+geometric_augmentation:
+  rotation_deg: 15
+  hflip_prob: 0.5
+  crop_scale: [0.80, 1.0]
+  brightness_contrast: 0.15

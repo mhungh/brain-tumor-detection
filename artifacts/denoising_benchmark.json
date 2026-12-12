@@ -1,0 +1,36 @@
+{
+  "tier_counts": {
+    "low_noise": 5050,
+    "medium_noise": 1976,
+    "high_noise": 728
+  },
+  "denoising_benchmark": {
+    "rician_0.05": {
+      "n_samples": 150,
+      "noisy_psnr": 24.633,
+      "gaussian_psnr": 26.338,
+      "adaptive_rician_psnr": 31.016,
+      "noisy_ssim": 0.3783,
+      "gaussian_ssim": 0.5386,
+      "adaptive_rician_ssim": 0.6279
+    },
+    "rician_0.10": {
+      "n_samples": 150,
+      "noisy_psnr": 18.485,
+      "gaussian_psnr": 20.555,
+      "adaptive_rician_psnr": 25.329,
+      "noisy_ssim": 0.2173,
+      "gaussian_ssim": 0.4121,
+      "adaptive_rician_ssim": 0.4939
+    },
+    "rician_0.15": {
+      "n_samples": 150,
+      "noisy_psnr": 14.9,
+      "gaussian_psnr": 16.828,
+      "adaptive_rician_psnr": 21.027,
+      "noisy_ssim": 0.142,
+      "gaussian_ssim": 0.3223,
+      "adaptive_rician_ssim": 0.4187
+    }
+  }
+}

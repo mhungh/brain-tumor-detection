@@ -1,0 +1,132 @@
+{
+  "device": "cuda",
+  "amp": true,
+  "epochs": 20,
+  "batch_size": 48,
+  "num_train_images": 5427,
+  "best_nt_xent_loss": 0.54353,
+  "total_time_sec": 1527.7,
+  "best_checkpoint": "C:\\Users\\LENOVO\\Downloads\\tumor detection project\\artifacts\\checkpoints\\simclr_resnet50_best.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "nt_xent_loss": 2.03451,
+      "lr": 0.0003,
+      "sec": 78.4
+    },
+    {
+      "epoch": 2,
+      "nt_xent_loss": 0.93134,
+      "lr": 0.0003,
+      "sec": 75.0
+    },
+    {
+      "epoch": 3,
+      "nt_xent_loss": 0.73896,
+      "lr": 0.0002977211629518312,
+      "sec": 76.4
+    },
+    {
+      "epoch": 4,
+      "nt_xent_loss": 0.67854,
+      "lr": 0.0002909538931178862,
+      "sec": 75.1
+    },
+    {
+      "epoch": 5,
+      "nt_xent_loss": 0.64317,
+      "lr": 0.0002799038105676658,
+      "sec": 77.0
+    },
+    {
+      "epoch": 6,
+      "nt_xent_loss": 0.62122,
+      "lr": 0.00026490666646784665,
+      "sec": 77.2
+    },
+    {
+      "epoch": 7,
+      "nt_xent_loss": 0.60565,
+      "lr": 0.0002464181414529809,
+      "sec": 76.1
+    },
+    {
+      "epoch": 8,
+      "nt_xent_loss": 0.5945,
+      "lr": 0.000225,
+      "sec": 77.0
+    },
+    {
+      "epoch": 9,
+      "nt_xent_loss": 0.58451,
+      "lr": 0.00020130302149885031,
+      "sec": 77.4
+    },
+    {
+      "epoch": 10,
+      "nt_xent_loss": 0.57639,
+      "lr": 0.00017604722665003956,
+      "sec": 75.6
+    },
+    {
+      "epoch": 11,
+      "nt_xent_loss": 0.5665,
+      "lr": 0.00015,
+      "sec": 76.3
+    },
+    {
+      "epoch": 12,
+      "nt_xent_loss": 0.56097,
+      "lr": 0.00012395277334996044,
+      "sec": 75.7
+    },
+    {
+      "epoch": 13,
+      "nt_xent_loss": 0.56006,
+      "lr": 9.869697850114969e-05,
+      "sec": 76.9
+    },
+    {
+      "epoch": 14,
+      "nt_xent_loss": 0.55496,
+      "lr": 7.500000000000002e-05,
+      "sec": 76.0
+    },
+    {
+      "epoch": 15,
+      "nt_xent_loss": 0.5529,
+      "lr": 5.358185854701909e-05,
+      "sec": 75.9
+    },
+    {
+      "epoch": 16,
+      "nt_xent_loss": 0.54984,
+      "lr": 3.509333353215331e-05,
+      "sec": 74.8
+    },
+    {
+      "epoch": 17,
+      "nt_xent_loss": 0.54848,
+      "lr": 2.009618943233419e-05,
+      "sec": 75.4
+    },
+    {
+      "epoch": 18,
+      "nt_xent_loss": 0.54464,
+      "lr": 9.046106882113751e-06,
+      "sec": 75.2
+    },
+    {
+      "epoch": 19,
+      "nt_xent_loss": 0.54353,
+      "lr": 2.2788370481687965e-06,
+      "sec": 76.0
+    },
+    {
+      "epoch": 20,
+      "nt_xent_loss": 0.54701,
+      "lr": 0.0,
+      "sec": 75.0
+    }
+  ]
+}

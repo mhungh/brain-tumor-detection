@@ -1,0 +1,33 @@
+roi_crop:
+  enabled: true
+  min_area_ratio: 0.05
+  pad_ratio: 0.05
+  morph_kernel_size: 7
+
+noise_estimator:
+  wavelet: "haar"
+  method: "mad_hh1"
+
+denoiser:
+  mode: "adaptive_rician"   # adaptive_rician | gaussian | none
+  low_sigma_thresh: 1.0
+  high_sigma_thresh: 3.0
+  nlm_patch_size: 5
+  nlm_patch_distance: 6
+  nlm_h_scale_low: 0.55
+  nlm_h_scale_mid: 0.85
+  nlm_h_scale_high: 1.10
+  wavelet_family: "sym4"
+  gaussian_ksize: 5
+  gaussian_sigma: 1.0
+
+clahe:
+  enabled: true
+  clip_limit: 2.0
+  tile_grid_size: [8, 8]
+
+normalization:
+  percentile_low: 0.5
+  percentile_high: 99.5
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
